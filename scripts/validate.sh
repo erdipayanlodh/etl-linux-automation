@@ -1,4 +1,5 @@
 #!/bin/bash
+source scripts/logger.sh
 
 echo "=================================="
 echo " Linux ETL Automation "
@@ -6,14 +7,15 @@ echo "=================================="
 
 INPUT_DIR="input"
 
-echo "Checking if input directory exists..."
+log_message "Checking input directory..."
+log_message "Pipeline Started"
 
 if [ ! -d "$INPUT_DIR" ]; then
     echo "ERROR: Input directory not found."
     exit 1
 fi
 
-echo "Input directory found."
+log_message "Input directory found."
 
 FILE_COUNT=$(find "$INPUT_DIR" -maxdepth 1 -name "*.csv" | wc -l)
 
@@ -27,4 +29,5 @@ echo "Found $FILE_COUNT CSV file(s):"
 find "$INPUT_DIR" -maxdepth 1 -name "*.csv"
 
 echo
-echo "Validation Successful!"
+log_message "Validation Successful."
+log_message "Pipeline Finished"
